@@ -8,6 +8,7 @@ from dask_kubernetes.operator import KubeCluster, make_cluster_spec
 
 NAMESPACE = "jhub"
 IMAGE = "unidata/uwd26f:2026Nov23_180228_ae07"
+IDLE_TIMEOUT_SECONDS = 2 * 60 * 60
 NODE_SELECTOR = {"capi.stackhpc.com/node-group": "mediums"}
 RESOURCES = {
     "requests": {"cpu": "1", "memory": "2Gi"},
@@ -22,6 +23,7 @@ def _make_cluster_spec(name, workers):
         image=IMAGE,
         n_workers=workers,
         resources=RESOURCES,
+        idle_timeout=IDLE_TIMEOUT_SECONDS,
     )
     spec["spec"]["scheduler"]["spec"]["nodeSelector"] = NODE_SELECTOR
     spec["spec"]["worker"]["spec"]["nodeSelector"] = NODE_SELECTOR

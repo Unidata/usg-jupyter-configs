@@ -10,6 +10,7 @@ def main():
     assert first["apiVersion"] == "kubernetes.dask.org/v1"
     assert first["kind"] == "DaskCluster"
     assert first["metadata"]["name"] != second["metadata"]["name"]
+    assert first["spec"]["idleTimeout"] == 7200
 
     for component in ("scheduler", "worker"):
         pod_spec = first["spec"][component]["spec"]
