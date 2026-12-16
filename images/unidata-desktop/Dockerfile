@@ -92,7 +92,7 @@ RUN git clone https://github.com/novnc/novnc --depth=1 ${NOVNC_DIR} && \
 
 # Install IDV
 RUN curl -SL \
-  "https://ramadda.unidata.ucar.edu/repository/entry/get/IDV_7.0u1.tar.bz2?entryid=c6bb9377-f12c-449a-a83f-43337c3e3978" \
+  "https://ramadda.unidata.ucar.edu/repository/entry/get/IDV_7.1.tar.bz2?entryid=0cab5c78-8867-4952-a750-a2df2150a515" \
   -o /tmp/IDV.tar.bz2 && \
   mkdir -p /opt && \
   tar xvfj /tmp/IDV.tar.bz2 -C /opt && \
