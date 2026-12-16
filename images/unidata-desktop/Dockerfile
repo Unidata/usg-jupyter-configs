@@ -91,13 +91,14 @@ RUN git clone https://github.com/novnc/novnc --depth=1 ${NOVNC_DIR} && \
     chown -R 1000:100 ${NOVNC_DIR}
 
 # Install IDV
+ARG IDV_VERSION=7.1
 RUN curl -SL \
-  "https://ramadda.unidata.ucar.edu/repository/entry/get/IDV_7.1.tar.bz2?entryid=0cab5c78-8867-4952-a750-a2df2150a515" \
+  "https://ramadda.unidata.ucar.edu/repository/entry/get/IDV_${IDV_VERSION}.tar.bz2?entryid=0cab5c78-8867-4952-a750-a2df2150a515" \
   -o /tmp/IDV.tar.bz2 && \
   mkdir -p /opt && \
   tar xvfj /tmp/IDV.tar.bz2 -C /opt && \
   rm -f /tmp/IDV.tar.bz2 && \
-  ln -s /opt/IDV_7.0u1 /opt/IDV && \
+  ln -s "/opt/IDV_${IDV_VERSION}" /opt/IDV && \
   chown -R 1000:100 /opt/IDV
 
 # Download and install CAVE to /opt/cave
