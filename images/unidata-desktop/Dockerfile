@@ -104,7 +104,7 @@ RUN curl -SL \
 # Download and install CAVE to /opt/cave
 RUN useradd -u 1001 -g 100 -M -N fxalpha && \
     useradd -u 1002 -g 100 -M -N awips && \
-    curl -o /tmp/awips_install.sh https://downloads.unidata.ucar.edu/awips2/current/linux/awips_install.sh && \
+    curl -o /tmp/awips_install.sh https://downloads.unidata.ucar.edu/awips2/23.4.3/linux/awips_install-beta.sh && \
     chmod 755 /tmp/awips_install.sh && \
     /tmp/awips_install.sh --cave && \
     rm -rf /tmp/awips_install.sh && \
