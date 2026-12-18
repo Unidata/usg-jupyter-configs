@@ -1,7 +1,7 @@
 ARG BASE_CONTAINER=unidata/unidata-standard:2026Aug13_175701_dfae
 FROM $BASE_CONTAINER
 
-ENV DEFAULT_ENV_NAME=cluster_name \
+ENV DEFAULT_ENV_NAME=ams27sat \
     EDITOR=nano \
     VISUAL=nano
 

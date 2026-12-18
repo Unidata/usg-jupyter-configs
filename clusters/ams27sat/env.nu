@@ -8,14 +8,14 @@ $env.jupyterhub.cluster = {
   master: {count: 1, flavor: "m3.quad"},
   worker: {count: 1, flavor: "m3.quad"},
   autoscaling: "true",
-  name: null, # SET ME!
+  name: "ams27sat",
 }
 
 $env.jupyterhub.nodegroup = {
   name: "mediums",
   flavor: "m3.medium",
   autoscaling: true,
-  max_nodes: null # SET ME!
+  max_nodes: 25
 }
 
 $env.jupyterhub.zone = "ees220002.projects.jetstream-cloud.org."
@@ -23,7 +23,7 @@ $env.jupyterhub.zone = "ees220002.projects.jetstream-cloud.org."
 $env.jupyterhub.shared_volume = {
   user_quota: 10, # Storage per user
   home_size: 300, # Total size of home dir volume, accounting for all users; In GB; if this is left null, users will not have persistent storage
-  data_size: null, # Total size of /share mount, in GB; if this is left null, no additional storage is allocated for shared data
+  data_size: 20, # Total size of /share mount, in GB; if this is left null, no additional storage is allocated for shared data
   values_path: "./shared-user-volume/values-nfs.yaml",
   pv_path: "./shared-user-volume/pv.yaml",
   pvc_path: "./shared-user-volume/pvc.yaml",
@@ -38,18 +38,10 @@ $env.jupyterhub.authentication = "./jhub/authentication.yaml"
 # Used to create jhub's values.yaml
 $env.jupyterhub.jhub = {
   values_path: ./jhub/values.yaml,
-  admins: [], # E.g. [ admin1 admin2 admin3 ]; Unidata admins added automatically, putting them here is unnecessary
+  admins: ["JasonApke"],
   image_name: null, # String: Defaults to unidata/$env.jupyterhub.cluster.name if kept `null` here
   image_tag: null, # String: SET ME!
-  git_repos: [ # List of records; defaults to `[]` if set to null or commented out
-    {
-      server: null, # String: Defaults to https://github.com
-      user: null, # SET ME!
-      repo: null, # SET ME!
-      branch: null, # String: Defaults to "main"
-      dest_dir: null # Defaults to repo name if kept `null` here
-    },
-  ]
+  git_repos: [],
   user_placeholders: 4, # Change to `null` to disable user_placeholders
   desired_profiles: ["Standard" "Unidata Desktop"] # Choose from: ["Low" "Standard" "Medium" "High" "Unidata Desktop"]
   default_profile: "Standard" # Choose from the list in "desired_profiles" above
