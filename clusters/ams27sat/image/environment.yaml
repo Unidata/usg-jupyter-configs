@@ -1,0 +1,19 @@
+name: unidata-standard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - nb_conda_kernels
+  - ipykernel
+  - netcdf4
+  - numpy
+  - xarray
+  - matplotlib
+  - cartopy
+  - pyqt=5
+  - scipy
+  - pandas
+  - ipywidgets
+  - pip
+  - pip:
+      - jupyterquiz
