@@ -4,7 +4,7 @@
 
 $env.jupyterhub.cluster = {
   # https://github.com/zonca/jupyterhub-deploy-kubernetes-jetstream/issues/104
-  template: "unidata-ubuntu-magnum-20261215_2330",
+  template: "unidata-ubuntu2204-k8s1.36.1-20261215",
   master: {count: 1, flavor: "m3.quad"},
   worker: {count: 1, flavor: "m3.quad"},
   autoscaling: "true",
