@@ -6,6 +6,7 @@ dependencies:
   - nb_conda_kernels
   - ipykernel
   - netcdf4
+  - h5netcdf
   - numpy
   - xarray
   - matplotlib
