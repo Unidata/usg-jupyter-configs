@@ -9,6 +9,7 @@ dependencies:
   - h5netcdf
   - numpy
   - xarray
+  - bottleneck
   - matplotlib
   - cartopy
   - pyqt=5
