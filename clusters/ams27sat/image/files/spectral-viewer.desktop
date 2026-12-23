@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Spectral Viewer
+Exec=/opt/conda/envs/ams27sat/bin/python /opt/next-gen-satellites/spectral_viewer.py
+Path=/opt/next-gen-satellites
+Icon=/usr/local/share/icons/spectral-viewer.svg
+Terminal=false
+Categories=Science;Education;

@@ -24,6 +24,19 @@ RUN rm -f /usr/local/bin/before-notebook.d/setup-unidata-desktop.sh \
     sed -i '/^# Begin Jupyter Server Proxy Config$/,/^# End Jupyter Server Proxy Config$/d' \
         /etc/jupyter/jupyter_server_config.py
 
+ARG SATELLITES_REV=82e6431c594ebc5409222e1e64dab9df656aa0e8
+RUN mkdir -p /opt/next-gen-satellites && \
+    cd /opt/next-gen-satellites && \
+    curl -fsSL "https://codeload.github.com/wagnertim/next-gen-satellites/tar.gz/$SATELLITES_REV" \
+        -o /tmp/satellites.tar.gz && \
+    tar -xzf /tmp/satellites.tar.gz --strip-components=1 && \
+    rm /tmp/satellites.tar.gz && \
+    ln -s /share/storm_20261023_subset storm_20261023_subset
+
+COPY --chmod=755 files/*.desktop /usr/local/share/applications/
+COPY files/*.svg /usr/local/share/icons/
+COPY --chmod=755 files/setup-satellite-desktop.sh /usr/local/bin/before-notebook.d/
+
 USER $NB_UID
 
 # Install alongside Jupyter Server in base, outside the workshop kernel.
@@ -35,3 +48,7 @@ RUN mamba env update \
     -f /tmp/cluster_environment.yaml && \
     mamba clean --all -f -y && \
     conda rename -n unidata-standard $DEFAULT_ENV_NAME
+
+# Check both viewers with the same interpreter used by the desktop shortcuts.
+RUN cd /opt/next-gen-satellites && \
+    /opt/conda/envs/ams27sat/bin/python -B -c "import spectral_viewer, irs_multispectral"

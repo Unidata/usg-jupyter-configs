@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=IRS Multispectral Viewer
+Exec=/opt/conda/envs/ams27sat/bin/python /opt/next-gen-satellites/irs_multispectral.py
+Path=/opt/next-gen-satellites
+Icon=/usr/local/share/icons/irs-multispectral.svg
+Terminal=false
+Categories=Science;Education;
