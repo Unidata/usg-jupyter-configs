@@ -71,20 +71,16 @@ let resources = {
     extraVolumes: $volumes,
     extraVolumeMounts: $volume_mounts
   }
-  memory: {guarantee: "13G", limit: "16G"},
-  cpu: {guarantee: 3.25, limit: 4}
+  memory: $jhub.memory,
+  cpu: $jhub.cpu
 }
 
 let profileList = [
   {
     default: true
     display_name: "Standard"
-    description: "Up to 2 vCPUs and 8 GiB RAM"
+    description: $"Up to ($jhub.cpu.limit) vCPUs and ($jhub.memory.limit | str trim -r -c 'G') GiB RAM"
     kubespawner_override: {
-      mem_guarantee: 6.25G
-      mem_limit: 8G
-      cpu_guarantee: 1.5 
-      cpu_limit: 2
       node_selector: { capi.stackhpc.com/node-group: mediums }
     }
   }
@@ -202,6 +198,7 @@ let singleuser = {
   ingress: $ingress,
   scheduling: $scheduling,
   singleuser: $singleuser
+  prePuller: {hook: {enabled: false}, continuous: {enabled: true}}
 }
 | to yaml
 | save -f $env.jupyterhub.jhub.values_path

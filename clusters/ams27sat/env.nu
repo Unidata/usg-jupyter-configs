@@ -40,7 +40,7 @@ $env.jupyterhub.jhub = {
   values_path: ./jhub/values.yaml,
   admins: ["JasonApke","wagnertim"],
   image_name: null, # String: Defaults to unidata/$env.jupyterhub.cluster.name if kept `null` here
-  image_tag: "2026Dec19_012105_b5ff", # String: SET ME!
+  image_tag: "2026Dec23_220906_cfdf", # String: SET ME!
   git_repos: [
     {
       server: null,
@@ -50,7 +50,11 @@ $env.jupyterhub.jhub = {
       dest_dir: null
     },
   ],
-  user_placeholders: 4, # Change to `null` to disable user_placeholders
-  desired_profiles: ["Standard" "Unidata Desktop"] # Choose from: ["Low" "Standard" "Medium" "High" "Unidata Desktop"]
-  default_profile: "Standard" # Choose from the list in "desired_profiles" above
+  cpu: {guarantee: 2, limit: 3}
+  memory: {guarantee: "8G", limit: "12G"}
+  # Set AMS27SAT_PREWARM=1 during generation before the workshop.
+  # Regenerate and apply without it after login to release spare capacity.
+  user_placeholders: (if ($env.AMS27SAT_PREWARM? == "1") { 30 } else { 4 })
+  desired_profiles: ["Standard"]
+  default_profile: "Standard"
 }
