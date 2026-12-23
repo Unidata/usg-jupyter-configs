@@ -31,6 +31,7 @@ RUN mkdir -p /opt/next-gen-satellites && \
         -o /tmp/satellites.tar.gz && \
     tar -xzf /tmp/satellites.tar.gz --strip-components=1 && \
     rm /tmp/satellites.tar.gz && \
+    sed -i 's|"Select IRS LAC4 Directory")|"Select IRS LAC4 Directory", "/share/storm_20261023_subset/lac4")|' irs_multispectral.py && \
     ln -s /share/storm_20261023_subset storm_20261023_subset
 
 COPY --chmod=755 files/*.desktop /usr/local/share/applications/
