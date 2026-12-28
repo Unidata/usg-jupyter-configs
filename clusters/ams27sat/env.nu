@@ -38,9 +38,9 @@ $env.jupyterhub.authentication = "./jhub/authentication.yaml"
 # Used to create jhub's values.yaml
 $env.jupyterhub.jhub = {
   values_path: ./jhub/values.yaml,
-  admins: ["JasonApke","wagnertim"],
+  admins: ["jasonapke","wagnertim"],
   image_name: null, # String: Defaults to unidata/$env.jupyterhub.cluster.name if kept `null` here
-  image_tag: "2026Dec23_220906_cfdf", # String: SET ME!
+  image_tag: "2026Dec28_224149_fd9f", # String: SET ME!
   git_repos: [
     {
       server: null,

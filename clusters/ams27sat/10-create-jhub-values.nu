@@ -196,7 +196,7 @@ let singleuser = {
   ingress: $ingress,
   scheduling: $scheduling,
   singleuser: $singleuser
-  prePuller: {hook: {enabled: false}, continuous: {enabled: true}}
+  prePuller: {hook: {enabled: true}, continuous: {enabled: true}}
 }
 | to yaml
 | save -f $env.jupyterhub.jhub.values_path
