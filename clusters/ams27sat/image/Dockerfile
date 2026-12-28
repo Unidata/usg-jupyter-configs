@@ -61,3 +61,5 @@ RUN mamba env update \
 # Check both viewers with the same interpreter used by the desktop shortcuts.
 RUN cd /opt/next-gen-satellites && \
     /opt/conda/envs/$DEFAULT_ENV_NAME/bin/python -B -c "import spectral_viewer, irs_multispectral"
+
+COPY files/update_material.ipynb /update_material.ipynb
