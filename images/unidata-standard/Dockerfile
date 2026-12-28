@@ -39,7 +39,6 @@ RUN mamba create --name $DEFAULT_ENV_NAME --quiet --yes && \
 COPY files/additional_kernels.ipynb \
      files/update_material.ipynb \
      files/Acknowledgements.ipynb \
-     files/default_kernel.py \
      files/.condarc \
      /
 

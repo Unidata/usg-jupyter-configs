@@ -109,8 +109,6 @@ let commands = [
   '  /update_material.ipynb /additional_kernels.ipynb;'
   # gitpuller
   ...$gitpuller
-  # default kernel
-  'python /default_kernel.py $DEFAULT_ENV_NAME /home/jovyan;'
   # config files
   '[[ -f $HOME/.bashrc ]] || cp /etc/skel/.bashrc $HOME/;'
   '[[ -f $HOME/.profile ]] || cp /etc/skel/.profile $HOME/;'

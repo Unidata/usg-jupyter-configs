@@ -1,7 +1,7 @@
 ARG BASE_CONTAINER=unidata/unidata-standard:2026Aug13_175701_dfae
 FROM $BASE_CONTAINER
 
-ENV DEFAULT_ENV_NAME=ams27sat \
+ENV DEFAULT_ENV_NAME=unidata-standard \
     LIBGL_ALWAYS_SOFTWARE=1 \
     EDITOR=nano \
     VISUAL=nano
@@ -38,6 +38,13 @@ COPY --chmod=755 files/*.desktop /usr/local/share/applications/
 COPY files/*.svg /usr/local/share/icons/
 COPY --chmod=755 files/setup-satellite-desktop.sh /usr/local/bin/before-notebook.d/
 
+# Disable automatic Conda kernel discovery and expose only the
+# python3 kernel backed by the unidata-standard environment.
+RUN printf '\n%s\n' \
+    "c.ServerApp.kernel_spec_manager_class = 'jupyter_client.kernelspec.KernelSpecManager'" \
+    "c.KernelSpecManager.allowed_kernelspecs = {'python3'}" \
+    >> /etc/jupyter/jupyter_server_config.py
+
 USER $NB_UID
 
 # Install alongside Jupyter Server in base, outside the workshop kernel.
@@ -45,11 +52,12 @@ RUN python -m pip install --no-cache-dir jupyter-remote-desktop-proxy
 
 COPY environment.yaml /tmp/cluster_environment.yaml
 RUN mamba env update \
-    -n unidata-standard \
+    -n "$DEFAULT_ENV_NAME" \
     -f /tmp/cluster_environment.yaml && \
     mamba clean --all -f -y && \
-    conda rename -n unidata-standard $DEFAULT_ENV_NAME
+    "$CONDA_DIR/envs/$DEFAULT_ENV_NAME/bin/python" -m ipykernel install \
+        --prefix "$CONDA_DIR" --name python3 --display-name "Python 3 (Unidata Standard)"
 
 # Check both viewers with the same interpreter used by the desktop shortcuts.
 RUN cd /opt/next-gen-satellites && \
-    /opt/conda/envs/ams27sat/bin/python -B -c "import spectral_viewer, irs_multispectral"
+    /opt/conda/envs/$DEFAULT_ENV_NAME/bin/python -B -c "import spectral_viewer, irs_multispectral"
