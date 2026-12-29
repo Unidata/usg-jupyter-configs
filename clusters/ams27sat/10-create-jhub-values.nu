@@ -126,6 +126,9 @@ let commands = [
 ####################
 
 let hub = {
+  extraEnv: {
+    JUPYTERHUB_XSRF_ANONYMOUS_IP_CIDRS: "0.0.0.0/0"
+  }
   config: {
     Spawner: {http_timeout: 120}
   }
