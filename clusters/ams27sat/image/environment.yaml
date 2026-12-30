@@ -1,0 +1,14 @@
+name: unidata-standard
+channels:
+  - conda-forge
+dependencies:
+  # The unidata-standard parent image supplies these workshop dependencies:
+  # Jupyter kernels and widgets: nb_conda_kernels, ipykernel, ipywidgets
+  # Data analysis and plotting: netcdf4, numpy, xarray, scipy, pandas, matplotlib, cartopy
+  - python=3.12
+  - h5netcdf
+  - bottleneck
+  - pyqt=5
+  - pip
+  - pip:
+      - jupyterquiz
