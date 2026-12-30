@@ -24,7 +24,7 @@ RUN rm -f /usr/local/bin/before-notebook.d/setup-unidata-desktop.sh \
     sed -i '/^# Begin Jupyter Server Proxy Config$/,/^# End Jupyter Server Proxy Config$/d' \
         /etc/jupyter/jupyter_server_config.py
 
-ARG SATELLITES_REV=82e6431c594ebc5409222e1e64dab9df656aa0e8
+ARG SATELLITES_REV=5262efe8287b90f8ad8720ea8d78caeaf1a97125
 RUN mkdir -p /opt/next-gen-satellites && \
     cd /opt/next-gen-satellites && \
     curl -fsSL "https://codeload.github.com/wagnertim/next-gen-satellites/tar.gz/$SATELLITES_REV" \
