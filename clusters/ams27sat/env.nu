@@ -40,7 +40,7 @@ $env.jupyterhub.jhub = {
   values_path: ./jhub/values.yaml,
   admins: ["jasonapke","wagnertim"],
   image_name: null, # String: Defaults to unidata/$env.jupyterhub.cluster.name if kept `null` here
-  image_tag: "2026Dec28_224149_fd9f", # String: SET ME!
+  image_tag: "2026Dec30_165809_2a65", # String: SET ME!
   git_repos: [
     {
       server: null,
